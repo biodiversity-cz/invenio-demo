@@ -1,0 +1,18 @@
+- id: living
+  title:
+    en: living
+- id: herbarium
+  title:
+    en: herbarium
+- id: silica-gel
+  title:
+    en: silica_gel
+- id: frozen
+  title:
+    en: frozen
+- id: ethanol
+  title:
+    en: ethanol
+- id: other
+  title:
+    en: other

@@ -6,7 +6,7 @@ packages = []
 authors = []
 dependencies = [
     "oarepo[s3,rdm]>=14.0.0b1,<15.0.0",
-    "oarepo-app[ccmm,production]>=6.3.0,<7.0.0",
+    "oarepo-app[ccmm,production]>=8.3.3,<9.0.0",
 ]
 requires-python = ">=3.14,<3.15"
 
@@ -28,10 +28,14 @@ ui_cytometry = "ui.cytometry:create_blueprint"
 ui_cytometry = "ui.cytometry:finalize_app"
 cytometry_metadata_compat = "models.cytometry.app_hooks:finalize_app"
 
+[project.entry-points."invenio_rdm_records.fixtures"]
+flowcyto = "fixtures"
+
 [tool.uv.build-backend]
 module-root = ""
 module-name = [
     "common",
+    "fixtures",
     "i18n",
     "ui",
     "models",

@@ -1,4 +1,4 @@
-# Definition of metadata for cytometry (schema contract 0.2).
+# Definition of metadata for cytometry (schema contract 1.0).
 # Domain fields describe cytometry collection records.
 # File attachments (.fcs) are enabled by rdm_complete_preset (record-level
 # files.enabled defaults to true; deposit UI includes the RDM Files section).
@@ -203,12 +203,13 @@ SampleProvenance:
       items:
         type: Taxon
     material_type:
-      type: keyword
+      type: vocabulary
+      vocabulary-type: material-types
       required: true
       label:
         en: Material type
       help:
-        en: Preservation state or type of material (living, herbarium, silica_gel, frozen, ethanol, other).
+        en: Preservation state or type of material. Select a value from the material-types vocabulary.
     organ:
       type: keyword
       required: true
@@ -263,11 +264,12 @@ PreparationAndStandard:
   type: object
   properties:
     isolation_buffer:
-      type: keyword
+      type: vocabulary
+      vocabulary-type: isolation-buffers
       label:
         en: Isolation buffer
       help:
-        en: Name or chemical composition of the buffer used for nucleus/cell isolation (e.g. Otto I + Otto II).
+        en: Isolation or staining buffer. Select a value from the isolation-buffers vocabulary.
     buffer_additives:
       type: fulltext
       label:
@@ -275,18 +277,20 @@ PreparationAndStandard:
       help:
         en: Buffer additives and other modifications not covered by the isolation-buffer vocabulary (e.g. PVP, beta-mercaptoethanol, RNase).
     fluorochrome:
-      type: keyword
+      type: vocabulary
+      vocabulary-type: fluorochromes
       required: true
       label:
         en: Fluorochrome
       help:
-        en: Fluorochrome dye used for DNA detection (e.g. PI, DAPI).
+        en: Fluorochrome dye used for DNA detection. Select a value from the fluorochromes vocabulary.
     internal_standard_species:
-      type: keyword
+      type: vocabulary
+      vocabulary-type: internal-standard-species
       label:
         en: Internal standard species
       help:
-        en: Scientific name and cultivar/var. of the internal reference standard (e.g. Glycine max 'Polanka'). Required when an internal standard was used.
+        en: Scientific name and cultivar of the internal reference standard. Select a value from the internal-standard-species vocabulary. Required when an internal standard was used.
     internal_standard_material:
       type: keyword
       label:
@@ -366,11 +370,12 @@ Measurement:
       help:
         en: Date when the measurement on the instrument took place. Year (YYYY), year and month (YYYY-MM), or full date (YYYY-MM-DD).
     purpose:
-      type: fulltext
+      type: vocabulary
+      vocabulary-type: measurement-purposes
       label:
         en: Purpose
       help:
-        en: Purpose or objective of this specific measurement (e.g. ploidy determination, genome size estimation, cell cycle analysis).
+        en: Purpose of this measurement. Select a value from the measurement-purposes vocabulary.
     internal_standard_used:
       type: boolean
       required: true

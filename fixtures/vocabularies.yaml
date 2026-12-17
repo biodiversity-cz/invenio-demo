@@ -1,0 +1,19 @@
+material-types:
+  pid-type: fcmat
+  data-file: vocabularies/material-types.yaml
+
+fluorochromes:
+  pid-type: fcflu
+  data-file: vocabularies/fluorochromes.yaml
+
+isolation-buffers:
+  pid-type: fcbuf
+  data-file: vocabularies/isolation-buffers.yaml
+
+internal-standard-species:
+  pid-type: fcstd
+  data-file: vocabularies/internal-standard-species.yaml
+
+measurement-purposes:
+  pid-type: fcprp
+  data-file: vocabularies/measurement-purposes.yaml

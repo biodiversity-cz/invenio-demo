@@ -1,11 +1,11 @@
-"""Import cytometry JSON Lines (schema 0.2) as deposit drafts.
+"""Import cytometry JSON Lines (schema 1.0) as deposit drafts.
 
 Pipeline:
 1. Convert Excel → JSONL with ``python -m models.cytometry.excel_to_json``.
 2. Import JSONL → drafts with this module (files resolved by ``file_names``).
 
 Each JSONL line is one measurement record matching
-``docs_cesnet/flow_cytometry_schema_v0.2.json``. Domain sections are stored
+``docs_cesnet/flow_cytometry_schema_v6.json`` (schema 1.0). Domain sections are stored
 under ``metadata``; ``file_names`` become draft file uploads; ``ark`` / ``doi``
 are kept only as informational identifiers when present.
 """
@@ -19,6 +19,8 @@ from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 from typing import Any
+
+import yaml
 
 RESOURCE_TYPE_ID = "datasets"
 
@@ -34,6 +36,16 @@ LANGUAGE_ALIASES = {
     "ces": "cs",
     "cs": "cs",
 }
+
+VOCABULARY_DIR = Path(__file__).resolve().parents[2] / "fixtures" / "vocabularies"
+VOCABULARY_FIELDS = {
+    ("sample_provenance", "material_type"): "material-types.yaml",
+    ("preparation_and_standard", "isolation_buffer"): "isolation-buffers.yaml",
+    ("preparation_and_standard", "fluorochrome"): "fluorochromes.yaml",
+    ("preparation_and_standard", "internal_standard_species"): "internal-standard-species.yaml",
+    ("measurement", "purpose"): "measurement-purposes.yaml",
+}
+_VOCABULARY_INDEX: dict[str, dict[str, str]] = {}
 
 DOMAIN_KEYS = (
     "project_info",
@@ -154,6 +166,44 @@ def resolve_language(value: str) -> str:
     return LANGUAGE_ALIASES.get(value, value)
 
 
+def vocabulary_index(filename: str) -> dict[str, str]:
+    """Map a vocabulary title or id onto the vocabulary item id."""
+    cached = _VOCABULARY_INDEX.get(filename)
+    if cached is not None:
+        return cached
+    records = yaml.safe_load((VOCABULARY_DIR / filename).read_text(encoding="utf-8")) or []
+    index: dict[str, str] = {}
+    for record in records:
+        item_id = str(record["id"])
+        title = str((record.get("title") or {}).get("en") or "")
+        index[item_id] = item_id
+        if title:
+            index[title] = item_id
+    _VOCABULARY_INDEX[filename] = index
+    return index
+
+
+def apply_vocabulary_refs(
+    record: dict[str, Any], errors: list[str], line_number: int
+) -> None:
+    """Replace controlled-list strings with Invenio vocabulary references."""
+    for (section, field_name), filename in VOCABULARY_FIELDS.items():
+        block = record.get(section)
+        if not isinstance(block, dict) or block.get(field_name) is None:
+            continue
+        value = block[field_name]
+        if isinstance(value, dict) and value.get("id"):
+            continue
+        text = str(value).strip()
+        item_id = vocabulary_index(filename).get(text)
+        if item_id is None:
+            errors.append(
+                f"řádek {line_number}: hodnota '{text}' není ve slovníku {filename}"
+            )
+            continue
+        block[field_name] = {"id": item_id}
+
+
 def check_filename(
     name: str, files_dir: Path, line_number: int
 ) -> tuple[Path | None, str | None]:
@@ -199,6 +249,8 @@ def record_to_payload(
             errors.append(error)
         elif path is not None:
             files.append(path)
+
+    apply_vocabulary_refs(record, errors, line_number)
 
     authors = (record.get("project_info") or {}).get("authors") or []
     creators = creators_from_authors(authors)
@@ -382,7 +434,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     """Command line of the importer."""
     parser = argparse.ArgumentParser(
         description=(
-            "Naimportuje JSONL dávku cytometrie (schema 0.2) jako drafty záznamů."
+            "Naimportuje JSONL dávku cytometrie (schema 1.0) jako drafty záznamů."
         ),
     )
     parser.add_argument(

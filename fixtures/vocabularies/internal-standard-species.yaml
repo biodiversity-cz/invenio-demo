@@ -1,0 +1,168 @@
+- id: acheta-domesticus
+  title:
+    en: Acheta domesticus
+- id: agave-americana
+  title:
+    en: Agave americana
+- id: allium-cepa-alice
+  title:
+    en: Allium cepa 'Alice'
+- id: arabidopsis-thaliana-col-0
+  title:
+    en: Arabidopsis thaliana Col-0
+- id: bellis-perennis-wild-clone
+  title:
+    en: Bellis perennis (wild clone)
+- id: biosure-trout-erythrocyte-nuclei-ten
+  title:
+    en: BioSure Trout Erythrocyte Nuclei (TEN)
+- id: caenorhabditis-elegans
+  title:
+    en: Caenorhabditis elegans
+- id: callosobruchus-maculatus-male
+  title:
+    en: Callosobruchus maculatus (male)
+- id: capsicum-annuum
+  title:
+    en: Capsicum annuum
+- id: carex-acutiformis-wild-clone
+  title:
+    en: Carex acutiformis (wild clone)
+- id: chicken-erythrocyte-nuclei-crbc-cen-gallus-gallus-domesticus-rooster
+  title:
+    en: Chicken erythrocyte nuclei (CRBC/CEN), Gallus gallus domesticus, rooster
+- id: chlamydomonas-reinhardtii
+  title:
+    en: Chlamydomonas reinhardtii
+- id: chlorophytum-comosum-clone
+  title:
+    en: Chlorophytum comosum (clone)
+- id: conspecific
+  title:
+    en: conspecific
+- id: drosophila-melanogaster
+  title:
+    en: Drosophila melanogaster
+- id: drosophila-virilis
+  title:
+    en: Drosophila virilis
+- id: emiliania-huxleyi
+  title:
+    en: Emiliania huxleyi
+- id: escherichia-coli
+  title:
+    en: Escherichia coli
+- id: glycine-max-polanka
+  title:
+    en: Glycine max 'Polanka'
+- id: gossypium-hirsutum-siokra
+  title:
+    en: Gossypium hirsutum 'Siokra'
+- id: haemanthus-albiflos-clone
+  title:
+    en: Haemanthus albiflos (clone)
+- id: hordeum-vulgare-ditta
+  title:
+    en: Hordeum vulgare 'Ditta'
+- id: hordeum-vulgare-sultan
+  title:
+    en: Hordeum vulgare 'Sultan'
+- id: hordeum-vulgare-hitchcock
+  title:
+    en: Hordeum vulgare 'Hitchcock'
+- id: human-leukocytes
+  title:
+    en: Human leukocytes
+- id: lathyrus-oleraceus-bakana-syn-pisum-sativum-bakana
+  title:
+    en: Lathyrus oleraceus 'Bakana' (syn. Pisum sativum 'Bakana')
+- id: lathyrus-oleraceus-ctirad-syn-pisum-sativum-ctirad
+  title:
+    en: Lathyrus oleraceus 'Ctirad' (syn. Pisum sativum 'Ctirad')
+- id: lathyrus-oleraceus-dwarf-gray-sugar-syn-pisum-sativum-dwarf-gray-sugar
+  title:
+    en: Lathyrus oleraceus 'Dwarf Gray Sugar' (syn. Pisum sativum 'Dwarf Gray Sugar')
+- id: lathyrus-oleraceus-kleine-rheinlanderin-syn-pisum-sativum-kleine-rheinlanderin
+  title:
+    en: Lathyrus oleraceus 'Kleine Rheinländerin' (syn. Pisum sativum 'Kleine Rheinländerin')
+- id: lathyrus-oleraceus-minerva-maple-syn-pisum-sativum-minerva-maple
+  title:
+    en: Lathyrus oleraceus 'Minerva Maple' (syn. Pisum sativum 'Minerva Maple')
+- id: mouse
+  title:
+    en: Mouse
+- id: nicotiana-benthamiana-lab
+  title:
+    en: Nicotiana benthamiana LAB
+- id: nicotiana-tabacum-xanthi
+  title:
+    en: Nicotiana tabacum 'Xanthi'
+- id: oryza-sativa-ir36
+  title:
+    en: Oryza sativa 'IR36'
+- id: oryza-sativa-nipponbare
+  title:
+    en: Oryza sativa 'Nipponbare'
+- id: periplaneta-americana
+  title:
+    en: Periplaneta americana
+- id: petroselinum-crispum-champion-moss-curled
+  title:
+    en: Petroselinum crispum 'Champion Moss Curled'
+- id: petunia-hybrida-pxpc6
+  title:
+    en: Petunia hybrida 'PxPc6'
+- id: rainbow-trout-erythrocyte-nuclei-ten-oncorhynchus-mykiss
+  title:
+    en: Rainbow trout erythrocyte nuclei (TEN), Oncorhynchus mykiss
+- id: raphanus-sativus-saxa
+  title:
+    en: Raphanus sativus 'Saxa'
+- id: saccharomyces-cerevisiae
+  title:
+    en: Saccharomyces cerevisiae
+- id: schizosaccharomyces-pombe-ploidy-controls
+  title:
+    en: Schizosaccharomyces pombe ploidy controls
+- id: secale-cereale-dankovske
+  title:
+    en: Secale cereale 'Daňkovské'
+- id: solanum-lycopersicum-stupicke-polni-tyckove-rane
+  title:
+    en: Solanum lycopersicum 'Stupické polní (tyčkové) rané'
+- id: solanum-pseudocapsicum-commercial-clone
+  title:
+    en: Solanum pseudocapsicum (commercial clone)
+- id: solanum-tuberosum
+  title:
+    en: Solanum tuberosum
+- id: sorghum-bicolor-btx623
+  title:
+    en: Sorghum bicolor 'BTx623'
+- id: thalassiosira-pseudonana
+  title:
+    en: Thalassiosira pseudonana
+- id: tribolium-castaneum
+  title:
+    en: Tribolium castaneum
+- id: triticum-aestivum-chinese-spring
+  title:
+    en: Triticum aestivum 'Chinese Spring'
+- id: verbena-officinalis
+  title:
+    en: Verbena officinalis
+- id: vicia-faba-bell-bean
+  title:
+    en: Vicia faba 'Bell Bean'
+- id: vicia-faba-subsp-faba-var-equina-inovec
+  title:
+    en: Vicia faba subsp. faba var. equina 'Inovec'
+- id: xenopus-laevis
+  title:
+    en: Xenopus laevis
+- id: zea-mays-ce-777
+  title:
+    en: Zea mays 'CE-777'
+- id: zebrafish
+  title:
+    en: zebrafish

@@ -9,5 +9,5 @@ if TYPE_CHECKING:
 
 
 def finalize_app(app: Flask) -> None:
-    """Reserved hook; no runtime patching needed after the 0.2 schema cutover."""
+    """Reserved hook; no runtime patching needed after the 1.0 schema cutover."""
     return

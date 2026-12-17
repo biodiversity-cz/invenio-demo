@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Convert the cytometry Import_Data workbook (schema 0.2) to JSON Lines.
+"""Convert the cytometry Import_Data workbook (schema 1.0) to JSON Lines.
 
 Performs whitespace trimming, decimal-comma handling, GPS normalization to
 WGS84 floats, positional consistency checks for semicolon-separated object
-arrays, and validation against the JSON Schema 0.2 contract.
+arrays, and validation against the JSON Schema 1.0 contract.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from pathlib import Path
 import openpyxl
 from jsonschema import ValidationError, validate
 
-DEFAULT_SCHEMA = Path(__file__).resolve().parents[3] / "docs_cesnet" / "flow_cytometry_schema_v0.2.json"
+DEFAULT_SCHEMA = Path(__file__).resolve().parents[3] / "docs_cesnet" / "flow_cytometry_schema_v6.json"
 DEFAULT_EXCEL = Path(__file__).resolve().parents[3] / "docs_cesnet" / "invenio_flow_cytometry_import_v0.2.xlsx"
 
 
@@ -205,10 +205,10 @@ def _date_only(val):
 
 
 def build_record(row_dict):
-    """Map one Import_Data row dict onto a schema 0.2 record."""
+    """Map one Import_Data row dict onto a schema 1.0 record."""
     record = {}
 
-    schema_ver = clean_val(row_dict.get("schema_version"), "string") or "0.2"
+    schema_ver = clean_val(row_dict.get("schema_version"), "string") or "1.0"
     ark = clean_val(row_dict.get("ark"), "string")
     doi = clean_val(row_dict.get("doi"), "string")
     file_names = parse_list(row_dict.get("file_names"))
@@ -485,7 +485,7 @@ def convert_excel_to_json(excel_path, schema_path, output_jsonl_path, errors_csv
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description="Konvertor Excelu (Import_Data) do Invenio JSON-Lines dle schématu 0.2."
+        description="Konvertor Excelu (Import_Data) do Invenio JSON-Lines dle schématu 1.0."
     )
     parser.add_argument("--excel", default=str(DEFAULT_EXCEL), help="Cesta k Excel souboru")
     parser.add_argument("--schema", default=str(DEFAULT_SCHEMA), help="Cesta k JSON schématu")

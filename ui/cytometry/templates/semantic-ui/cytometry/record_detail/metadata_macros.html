@@ -1,10 +1,30 @@
 {# Macros for rendering cytometry metadata on the record detail page. #}
 
+{% macro scalar_text(field) -%}
+  {%- set shown = ui_value(field) -%}
+  {%- if shown is mapping -%}
+    {%- if shown.en is defined -%}
+      {{- shown.en -}}
+    {%- elif shown.title is defined and shown.title is mapping and shown.title.en is defined -%}
+      {{- shown.title.en -}}
+    {%- elif shown.title is defined and shown.title is string -%}
+      {{- shown.title -}}
+    {%- elif shown.id is defined -%}
+      {{- shown.id -}}
+    {%- else -%}
+      {{- shown -}}
+    {%- endif -%}
+  {%- else -%}
+    {{- shown -}}
+  {%- endif -%}
+{%- endmacro %}
+
 {% macro scalar_row(field) -%}
-  {%- if ui_value(field) is not none and ui_value(field) != '' -%}
+  {%- set shown = scalar_text(field) -%}
+  {%- if shown is not none and shown != '' -%}
   <tr>
     <th class="four wide">{{ field.label(field) }}</th>
-    <td class="twelve wide">{{ ui_value(field) }}</td>
+    <td class="twelve wide">{{ shown }}</td>
   </tr>
   {%- endif -%}
 {%- endmacro %}

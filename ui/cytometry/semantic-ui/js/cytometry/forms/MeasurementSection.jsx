@@ -1,5 +1,6 @@
 import React from "react";
 import { TextField } from "@js/oarepo_ui/forms";
+import { VocabularyField } from "@js/oarepo_vocabularies/form";
 import { FieldLabel } from "react-invenio-forms";
 import { useFormikContext, getIn, FieldArray } from "formik";
 import { Form, Icon, Button, Checkbox } from "semantic-ui-react";
@@ -129,10 +130,10 @@ const MeasurementFields = () => (
       label={i18next.t("Measurement date")}
       placeholder="YYYY, YYYY-MM, or YYYY-MM-DD"
     />
-    <TextField
+    <VocabularyField
       fieldPath="metadata.measurement.purpose"
+      vocabularyName="measurement-purposes"
       label={i18next.t("Purpose")}
-      optimized
     />
     <InternalStandardUsedField />
     <TextField

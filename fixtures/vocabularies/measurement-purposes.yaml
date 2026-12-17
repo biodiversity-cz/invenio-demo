@@ -1,0 +1,56 @@
+- id: genome-size-estimation
+  title:
+    en: genome size estimation
+- id: ploidy-level-analysis
+  title:
+    en: ploidy level analysis
+  description:
+    en: Includes aneuploidy, mixoploidy, induced ploidy verification, progeny ploidy screening, haploid
+      / doubled-haploid verification, and ploidy dynamics.
+- id: mating-system-detection
+  title:
+    en: mating system detection
+  description:
+    en: Includes reproductive mode detection, seed screening (FCSS), and sex determination by DNA content.
+- id: cell-cycle-analysis
+  title:
+    en: cell cycle analysis
+  description:
+    en: Includes endopolyploidy, partial endoreduplication, yeast cell division, life cycle determination,
+      and DNA synthesis labelling (EdU/BrdU).
+- id: viability-screening
+  title:
+    en: viability screening
+  description:
+    en: Includes pollen viability, seed viability, sperm quality, seed maturity and quality, and membrane
+      integrity.
+- id: at-gc-base-composition
+  title:
+    en: AT/GC base composition
+- id: particle-count
+  title:
+    en: particle count
+  description:
+    en: Includes absolute particle / cell count.
+- id: sorting
+  title:
+    en: sorting
+  description:
+    en: Includes cell / protoplast / single-organism sorting, chromosome / chromosome arm sorting, sperm
+      sex sorting, microbial / phytoplankton cluster sorting, nuclei sorting, and pollen microspore sorting.
+- id: species-detection
+  title:
+    en: species detection
+  description:
+    en: Includes immunophenotyping, group discrimination, community composition, and hybrid or taxon detection.
+- id: karyotype-detection
+  title:
+    en: karyotype detection
+  description:
+    en: Includes cytometric fingerprinting, flow karyotyping, and chromosome type identification.
+- id: autofluorescence
+  title:
+    en: autofluorescence
+- id: other
+  title:
+    en: other

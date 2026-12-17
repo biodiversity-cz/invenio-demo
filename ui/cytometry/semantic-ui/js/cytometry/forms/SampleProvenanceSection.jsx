@@ -1,5 +1,6 @@
 import React from "react";
 import { TextField } from "@js/oarepo_ui/forms";
+import { VocabularyField } from "@js/oarepo_vocabularies/form";
 import { FieldLabel } from "react-invenio-forms";
 import { useFormikContext, getIn, FieldArray } from "formik";
 import { Form, Icon, Button } from "semantic-ui-react";
@@ -202,11 +203,11 @@ export const SampleProvenanceSection = {
         label={i18next.t("Sample number")}
       />
       <TaxonArrayField />
-      <TextField
+      <VocabularyField
         fieldPath="metadata.sample_provenance.material_type"
+        vocabularyName="material-types"
         label={i18next.t("Material type")}
         required
-        placeholder="living | herbarium | silica_gel | frozen | ethanol | other"
       />
       <TextField
         fieldPath="metadata.sample_provenance.organ"

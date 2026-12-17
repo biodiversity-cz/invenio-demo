@@ -1,5 +1,6 @@
 import React from "react";
 import { TextField } from "@js/oarepo_ui/forms";
+import { VocabularyField } from "@js/oarepo_vocabularies/form";
 import { i18next } from "@translations/i18next";
 
 export const PreparationSection = {
@@ -7,8 +8,9 @@ export const PreparationSection = {
   label: i18next.t("Preparation and standard"),
   component: () => (
     <>
-      <TextField
+      <VocabularyField
         fieldPath="metadata.preparation_and_standard.isolation_buffer"
+        vocabularyName="isolation-buffers"
         label={i18next.t("Isolation buffer")}
       />
       <TextField
@@ -16,13 +18,15 @@ export const PreparationSection = {
         label={i18next.t("Buffer additives")}
         optimized
       />
-      <TextField
+      <VocabularyField
         fieldPath="metadata.preparation_and_standard.fluorochrome"
+        vocabularyName="fluorochromes"
         label={i18next.t("Fluorochrome")}
         required
       />
-      <TextField
+      <VocabularyField
         fieldPath="metadata.preparation_and_standard.internal_standard_species"
+        vocabularyName="internal-standard-species"
         label={i18next.t("Internal standard species")}
       />
       <TextField

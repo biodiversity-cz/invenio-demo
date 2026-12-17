@@ -1,0 +1,93 @@
+- id: bino
+  title:
+    en: Bino
+- id: citrate-edta-fixed-tissue
+  title:
+    en: Citrate/EDTA (fixed tissue)
+- id: crbc-buffer-iii
+  title:
+    en: CRBC buffer III
+- id: cycletest-plus-dna-reagent-kit
+  title:
+    en: CycleTEST PLUS DNA Reagent Kit
+- id: cystain-pi-absolute-p
+  title:
+    en: CyStain PI Absolute P
+- id: cystain-pi-absolute-t
+  title:
+    en: CyStain PI Absolute T
+- id: cystain-pi-oxprotect
+  title:
+    en: CyStain PI OxProtect
+- id: cystain-uv-ploidy-cystain-dna-1-step
+  title:
+    en: CyStain UV Ploidy; CyStain DNA 1 step
+- id: cystain-uv-precise-p
+  title:
+    en: CyStain UV Precise P
+- id: cystain-uv-precise-t-automate
+  title:
+    en: CyStain UV Precise T (Automate)
+- id: dna-prep-reagents-kit
+  title:
+    en: DNA-Prep Reagents Kit
+- id: ethanol-fixed-na-citrate
+  title:
+    en: Ethanol-fixed + Na-citrate
+- id: galbraith
+  title:
+    en: Galbraith
+- id: galbraith-insect-variant
+  title:
+    en: Galbraith (insect variant)
+- id: gpb
+  title:
+    en: GPB
+- id: grierson
+  title:
+    en: Grierson
+- id: chemunex-commercial-buffer
+  title:
+    en: Chemunex commercial buffer
+- id: jozefka
+  title:
+    en: Jozefka
+- id: krishan-hypotonic-citrate
+  title:
+    en: Krishan hypotonic citrate
+- id: lb01
+  title:
+    en: LB01
+- id: marie
+  title:
+    en: Marie
+- id: mgso4
+  title:
+    en: MgSO4
+- id: otto-i-otto-ii
+  title:
+    en: Otto I + Otto II
+- id: partec-galbraith-1997-sense
+  title:
+    en: Partec (Galbraith 1997 sense)
+- id: partec-genes-2021-sense
+  title:
+    en: Partec (Genes 2021 sense)
+- id: partec-commercial-buffer-legacy
+  title:
+    en: Partec commercial buffer (legacy)
+- id: pbs-ethanol-fixed-cells
+  title:
+    en: PBS / ethanol-fixed cells
+- id: pfa-glutaraldehyde-fixed-phytoplankton
+  title:
+    en: PFA/glutaraldehyde-fixed (phytoplankton)
+- id: tris-mgcl2
+  title:
+    en: Tris·MgCl2
+- id: vindel-v
+  title:
+    en: Vindeløv
+- id: wpb-woody-plant-buffer
+  title:
+    en: WPB - Woody Plant Buffer

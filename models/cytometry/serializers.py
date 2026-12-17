@@ -6,6 +6,23 @@ from invenio_rdm_records.resources.serializers.datacite.schema import (
 )
 
 
+def vocabulary_label(value):
+    """Return a display string for a vocabulary reference or plain text."""
+    if isinstance(value, dict):
+        title = value.get("title")
+        if isinstance(title, dict):
+            label = title.get("en") or next(iter(title.values()), None)
+            if label:
+                return str(label)
+        if isinstance(title, str) and title:
+            return title
+        item_id = value.get("id")
+        return str(item_id) if item_id else ""
+    if value is None:
+        return ""
+    return str(value)
+
+
 class DataCiteJSONSerializer(MarshmallowSerializer):
     """Marshmallow based DataCite serializer for cytometry records."""
 
@@ -37,10 +54,11 @@ class DataCiteJSONSerializer(MarshmallowSerializer):
             )
 
         measurement = metadata.get("measurement") or {}
-        if measurement.get("purpose"):
+        purpose = vocabulary_label(measurement.get("purpose"))
+        if purpose:
             descriptions.append(
                 {
-                    "description": measurement["purpose"],
+                    "description": purpose,
                     "descriptionType": "Methods",
                 }
             )
@@ -78,8 +96,8 @@ class DataCiteJSONSerializer(MarshmallowSerializer):
             name = taxon.get("scientific_name") if isinstance(taxon, dict) else None
             if name:
                 subjects.append({"subject": name})
-        fluorochrome = (metadata.get("preparation_and_standard") or {}).get(
-            "fluorochrome"
+        fluorochrome = vocabulary_label(
+            (metadata.get("preparation_and_standard") or {}).get("fluorochrome")
         )
         if fluorochrome:
             subjects.append({"subject": f"fluorochrome: {fluorochrome}"})
